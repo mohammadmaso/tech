@@ -76,9 +76,9 @@ never older than the YAML that produced it.
 
 **One-time repo setup**
 
-1. Settings → Pages → Source: **GitHub Actions**
-2. Settings → Pages → Custom domain: `tech.mohammadmaso.ir`, then tick **Enforce HTTPS**
-   once the certificate has been issued.
+Already done for this repo: Pages source is **GitHub Actions** and the custom
+domain is set to `tech.mohammadmaso.ir`. **Enforce HTTPS** can be ticked once the
+DNS record below exists and the certificate has been issued.
 
 **DNS** — a single record at whichever registrar or DNS provider hosts
 `mohammadmaso.ir`:
@@ -87,11 +87,18 @@ never older than the YAML that produced it.
 | ------- | ------ | ------------------------- |
 | `CNAME` | `tech` | `mohammadmaso.github.io.` |
 
-- `static/CNAME` is committed, so the custom domain survives every redeploy.
+- The domain is already registered against the repo (Settings → Pages → Custom
+  domain). Note that with an **Actions-based** deploy a `CNAME` file in the
+  artifact is ignored — the repo setting is the only source of truth, which is why
+  this repo does not carry one. GitHub writes the `CNAME` into the published site
+  itself.
 - **On Cloudflare:** set the record to **DNS only (grey cloud)** until GitHub has
   finished issuing the Let's Encrypt certificate. Proxying it first makes
   certificate provisioning fail, and the failure is not obvious.
-- Verify with `dig +short tech.mohammadmaso.ir`.
+- Verify with `dig +short tech.mohammadmaso.ir` — it should return
+  `mohammadmaso.github.io`. Until that record exists the site is unreachable even
+  though the deploy is green.
+- Once the certificate is issued, turn on **Enforce HTTPS**.
 
 ## Optional extras, currently off
 
