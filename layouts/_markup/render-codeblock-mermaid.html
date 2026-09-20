@@ -1,0 +1,4 @@
+{{- /* Flags the page so _partials/mermaid.html loads the library, then emits the
+       diagram source untouched for mermaid to pick up client-side. */ -}}
+{{- .Page.Store.Set "hasMermaid" true -}}
+<pre class="mermaid">{{ .Inner | htmlEscape | safeHTML }}</pre>

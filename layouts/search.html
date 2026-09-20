@@ -1,0 +1,15 @@
+{{ define "main" }}
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+  <form onsubmit="return false" role="search">
+    <label for="q" class="skip-link">search</label>
+    <input id="q" type="search" autocomplete="off" autofocus
+           placeholder="type to search posts, til and projects…">
+  </form>
+  <p id="search-status">loading index…</p>
+  <ul class="index" id="results"></ul>
+
+  {{- $js := resources.Get "js/search.js" -}}
+  {{- if hugo.IsProduction }}{{ $js = $js | minify | fingerprint }}{{ end -}}
+  <script src="{{ $js.RelPermalink }}" defer></script>
+{{ end }}

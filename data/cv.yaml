@@ -1,0 +1,135 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/rendercv/rendercv/refs/tags/v2.6/schema.json
+#
+# SINGLE SOURCE OF TRUTH for the CV.
+#
+#   -> PDF   `just cv`    (rendercv + typst)  ->  static/cv.pdf  ->  /cv.pdf
+#   -> HTML  layouts/cv.html reads this file  ->  /cv/
+#
+# Edit here and both outputs change. Nothing about the CV is duplicated anywhere else.
+#
+# Every `TODO` below is a real gap: the file this was seeded from was mostly RenderCV's
+# demo data (DeepMind, NVIDIA, Forbes 30u30, ...). Only the three entries kept below
+# could be verified. Delete the TODO comment once you have filled the entry in.
+
+cv:
+  name: Mohammad Masoudi
+  headline: Data Engineer            # TODO: the one line you want a recruiter to read first
+  location: Tehran, Iran
+  email: mohammadmasoudie@gmail.com
+  phone: '+989202242821'
+  website: https://tech.mohammadmaso.ir/
+  photo:
+  social_networks:
+    - network: GitHub
+      username: mohammadmaso
+    # TODO: add LinkedIn / X / Mastodon if you want them on the PDF
+    # - network: LinkedIn
+    #   username: your-handle
+
+  sections:
+    summary:
+      # TODO: 2–3 sentences. What you build, what scale, what you want next.
+      - Data engineer working on batch and streaming pipelines, distributed systems
+        and the infrastructure that ML models actually run on.
+
+    experience:
+      - company: Mohaymen ICT Group
+        position: Data Engineer
+        start_date: 2023-06
+        end_date: present
+        location: Tehran, Iran
+        summary:
+        highlights:
+          # TODO: replace with real, specific, measurable work. One line each.
+          # Good shape: "<verb> <thing> <that did what> <by how much>".
+          - TODO — what you built, the technology, and the number that proves it mattered
+          - TODO — a system you owned end to end
+          - TODO — something you improved, with a before/after figure
+
+      # TODO: add earlier roles here (2018–2023 is currently a gap on the CV).
+      # - company:
+      #   position:
+      #   start_date: YYYY-MM
+      #   end_date: YYYY-MM
+      #   location:
+      #   highlights:
+      #     -
+
+    education:
+      - institution: Amirkabir University of Technology
+        area: Business Administration
+        degree: M.Sc
+        start_date: 2022-09
+        end_date: 2024-09
+        location: Tehran, Iran
+        summary:
+        highlights:
+          - 'TODO — thesis title, if you want it shown'
+
+      - institution: K. N. Toosi University of Technology
+        area: Computer Engineering
+        degree: B.Sc
+        start_date: 2014-09
+        end_date: 2018-06
+        location: Tehran, Iran
+        summary:
+        highlights:
+          - 'TODO — GPA, honours, or notable coursework (delete if not worth the line)'
+
+    projects:
+      # TODO: real projects, ideally ones with a public repo.
+      # Each one here should also get a page in content/projects/.
+      - name: 'TODO — project name'
+        start_date:
+        end_date:
+        date:
+        summary: TODO — one line on what it does
+        highlights:
+          - TODO — the interesting technical decision
+          - 'TODO — link: https://github.com/mohammadmaso/...'
+
+    skills:
+      # TODO: prune hard. Only what you would be happy to be interviewed on.
+      - label: Languages
+        details: 'TODO — e.g. Python, SQL, Go'
+      - label: Data
+        details: 'TODO — e.g. Spark, Kafka, Airflow, dbt, ClickHouse'
+      - label: Infrastructure
+        details: 'TODO — e.g. Kubernetes, Docker, Terraform, Linux'
+      - label: Databases
+        details: 'TODO — e.g. PostgreSQL, Elasticsearch, Redis'
+
+    # Optional sections. Delete any you will not fill.
+    #
+    # publications:
+    #   - title:
+    #     authors: []
+    #     doi:
+    #     date:
+    #
+    # certifications:
+    #   - bullet:
+
+design:
+  theme: engineeringclassic
+
+locale:
+  language: english
+
+settings:
+  # current_date is left unset so RenderCV stamps the actual build date.
+  render_command:
+    design:
+    locale:
+    # NOTE: RenderCV resolves these paths relative to the directory holding THIS
+    # file (data/), not the working directory — hence the `../`.
+    pdf_path: ../static/cv.pdf
+    # Typst is the intermediate the PDF is compiled from, so it cannot be disabled;
+    # park it in the gitignored rendercv_output/ instead.
+    typst_path: ../rendercv_output/NAME_IN_SNAKE_CASE_CV.typ
+    # The web version is rendered by Hugo from this same file, so RenderCV only
+    # needs to produce the PDF.
+    dont_generate_markdown: true
+    dont_generate_html: true
+    dont_generate_png: true
+  bold_keywords: []

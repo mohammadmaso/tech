@@ -1,0 +1,73 @@
+{{- /* One RenderCV entry. The type is inferred from which keys are present, so
+       adding a new section to data/cv.yaml needs no template change. */ -}}
+
+{{- if not (reflect.IsMap .) -}}
+  {{- /* TextEntry: a bare string. */ -}}
+  <p class="summary">{{ partial "cv/text.html" . }}</p>
+
+{{- else if .company -}}
+  {{- /* ExperienceEntry */ -}}
+  <div class="cv-entry">
+    <div class="cv-entry-head">
+      <span class="what">{{ .company }}{{ with .position }} — {{ . }}{{ end }}</span>
+      <span class="when">{{ partial "cv/dates.html" . }}</span>
+    </div>
+    {{- with .location }}<div class="where">{{ . }}</div>{{ end }}
+    {{- with .summary }}<p class="summary">{{ partial "cv/text.html" . }}</p>{{ end }}
+    {{- partial "cv/highlights.html" .highlights }}
+  </div>
+
+{{- else if .institution -}}
+  {{- /* EducationEntry */ -}}
+  <div class="cv-entry">
+    <div class="cv-entry-head">
+      <span class="what">{{ .institution }}{{ with .area }} — {{ . }}{{ end }}</span>
+      <span class="when">{{ partial "cv/dates.html" . }}</span>
+    </div>
+    <div class="where">{{ with .degree }}{{ . }}{{ end }}{{ if and .degree .location }}, {{ end }}{{ with .location }}{{ . }}{{ end }}</div>
+    {{- with .summary }}<p class="summary">{{ partial "cv/text.html" . }}</p>{{ end }}
+    {{- partial "cv/highlights.html" .highlights }}
+  </div>
+
+{{- else if .label -}}
+  {{- /* OneLineEntry — skills and similar. */ -}}
+  <div class="cv-oneline">
+    <span class="label">{{ .label }}</span>
+    <span>{{ partial "cv/text.html" .details }}</span>
+  </div>
+
+{{- else if .bullet -}}
+  {{- /* BulletEntry */ -}}
+  <div class="cv-entry"><ul><li>{{ partial "cv/text.html" .bullet }}</li></ul></div>
+
+{{- else if or .number .reversed_number -}}
+  {{- /* NumberedEntry / ReversedNumberedEntry */ -}}
+  <div class="cv-entry"><ul><li>{{ partial "cv/text.html" (or .number .reversed_number) }}</li></ul></div>
+
+{{- else if .title -}}
+  {{- /* PublicationEntry */ -}}
+  <div class="cv-entry">
+    <div class="cv-entry-head">
+      <span class="what">{{ partial "cv/text.html" .title }}</span>
+      <span class="when">{{ partial "cv/dates.html" . }}</span>
+    </div>
+    {{- with .authors }}<div class="where">{{ delimit . ", " }}</div>{{ end }}
+    {{- with .journal }}<div class="where">{{ . }}</div>{{ end }}
+    {{- with .doi }}<div class="where"><a href="https://doi.org/{{ . }}">doi:{{ . }}</a></div>{{ end }}
+  </div>
+
+{{- else if .name -}}
+  {{- /* NormalEntry — projects and anything else with a name. */ -}}
+  <div class="cv-entry">
+    <div class="cv-entry-head">
+      <span class="what">{{ partial "cv/text.html" .name }}</span>
+      <span class="when">{{ partial "cv/dates.html" . }}</span>
+    </div>
+    {{- with .location }}<div class="where">{{ . }}</div>{{ end }}
+    {{- with .summary }}<p class="summary">{{ partial "cv/text.html" . }}</p>{{ end }}
+    {{- partial "cv/highlights.html" .highlights }}
+  </div>
+
+{{- else -}}
+  {{- warnf "cv/entry.html: unrecognised entry shape: %v" . -}}
+{{- end -}}

@@ -1,0 +1,13 @@
+# hugo
+/public/
+/resources/_gen/
+.hugo_build.lock
+
+# rendercv — cv.pdf is generated into static/ at build time
+/rendercv_output/
+/static/cv.pdf
+
+# editors / os
+.DS_Store
+*.swp
+.direnv/

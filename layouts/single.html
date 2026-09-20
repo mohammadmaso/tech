@@ -1,0 +1,22 @@
+{{ define "main" }}
+  <article>
+    <h1>{{ .Title }}</h1>
+    {{- if or .Date .Params.tags }}
+    <p class="post-meta">{{ partial "post-meta.html" . }}</p>
+    {{- end }}
+    {{ .Content }}
+  </article>
+
+  {{- if and .IsPage (in (slice "posts" "til") .Section) }}
+    {{- $prev := .PrevInSection }}{{ $next := .NextInSection }}
+    {{- if or $prev $next }}
+  <nav class="post-meta" aria-label="adjacent posts">
+    {{- with $prev }}<a href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ end -}}
+    {{- if and $prev $next }}<span class="sep">·</span>{{ end -}}
+    {{- with $next }}<a href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end -}}
+  </nav>
+    {{- end }}
+    {{ partial "comments.html" . }}
+  {{- end }}
+  {{ partial "mermaid.html" . }}
+{{ end }}

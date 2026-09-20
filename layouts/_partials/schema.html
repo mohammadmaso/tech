@@ -1,0 +1,25 @@
+{{- /* JSON-LD built from data/cv.yaml so the CV is the only place facts live. */ -}}
+{{- $cv := site.Data.cv.cv -}}
+{{- if $cv -}}
+{{- $alumni := slice -}}
+{{- range (index $cv.sections "education") -}}
+  {{- with .institution }}{{ $alumni = $alumni | append (dict "@type" "CollegeOrUniversity" "name" .) }}{{ end -}}
+{{- end -}}
+{{- $same := slice -}}
+{{- range $cv.social_networks -}}
+  {{- if eq .network "GitHub" }}{{ $same = $same | append (printf "https://github.com/%s" .username) }}{{ end -}}
+  {{- if eq .network "LinkedIn" }}{{ $same = $same | append (printf "https://www.linkedin.com/in/%s" .username) }}{{ end -}}
+{{- end -}}
+{{- $person := dict
+      "@context" "https://schema.org"
+      "@type"    "Person"
+      "name"     $cv.name
+      "url"      site.BaseURL
+      "email"    $cv.email
+-}}
+{{- with $cv.headline }}{{ $person = merge $person (dict "jobTitle" .) }}{{ end -}}
+{{- with $cv.location }}{{ $person = merge $person (dict "address" (dict "@type" "PostalAddress" "addressLocality" .)) }}{{ end -}}
+{{- with $alumni }}{{ $person = merge $person (dict "alumniOf" .) }}{{ end -}}
+{{- with $same }}{{ $person = merge $person (dict "sameAs" .) }}{{ end -}}
+<script type="application/ld+json">{{ $person | jsonify }}</script>
+{{- end -}}

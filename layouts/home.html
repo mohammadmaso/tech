@@ -1,0 +1,35 @@
+{{ define "main" }}
+  <p class="intro">
+    <strong>{{ site.Params.tagline }}</strong><br>
+    {{ site.Params.location }}
+  </p>
+
+  {{ with .Content }}{{ . }}{{ end }}
+
+  {{/* posts and til are shown as separate lists; projects get the arrow variant. */}}
+  {{ range slice "posts" "til" }}
+    {{- $sec := site.GetPage (printf "/%s" .) -}}
+    {{- with $sec -}}
+      {{- $pages := .RegularPages | first 8 -}}
+      {{- if $pages }}
+  <h2 class="section-title">{{ .Title | lower }}</h2>
+  {{ partial "index-list.html" $pages }}
+        {{- if gt (len $sec.RegularPages) 8 }}
+  <p><a href="{{ .RelPermalink }}">all {{ len $sec.RegularPages }} →</a></p>
+        {{- end }}
+      {{- end -}}
+    {{- end -}}
+  {{ end }}
+
+  {{- with site.GetPage "/projects" }}
+    {{- $pages := .RegularPages -}}
+    {{- if $pages }}
+  <h2 class="section-title">projects</h2>
+  <ul class="index arrows">
+    {{- range $pages }}
+    <li><a href="{{ .RelPermalink }}">{{ .Title }}</a><span class="desc">{{ .Params.blurb | default .Description }}</span></li>
+    {{- end }}
+  </ul>
+    {{- end -}}
+  {{- end }}
+{{ end }}

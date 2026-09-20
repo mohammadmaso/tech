@@ -1,0 +1,16 @@
+{{ define "main" }}
+  <h1>{{ .Title }}</h1>
+  {{ with .Content }}<div class="intro">{{ . }}</div>{{ end }}
+
+  {{- $pages := .RegularPages -}}
+  {{- if $pages }}
+    {{- /* Group by year: on a long archive the year headings are the only
+           navigation aid needed. */ -}}
+    {{- range $pages.GroupByDate "2006" }}
+  <h2 class="section-title">{{ .Key }}</h2>
+  {{ partial "index-list.html" .Pages }}
+    {{- end }}
+  {{- else }}
+  <p class="intro">nothing here yet.</p>
+  {{- end }}
+{{ end }}

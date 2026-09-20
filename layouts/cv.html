@@ -1,0 +1,33 @@
+{{ define "main" }}
+{{- $cv := site.Data.cv.cv -}}
+<article>
+  <header class="cv-header">
+    <h1>{{ $cv.name }}</h1>
+    {{- with $cv.headline }}<div class="headline">{{ . }}</div>{{ end }}
+    <div class="cv-contact">
+      {{- with $cv.location }}{{ . }}{{ end -}}
+      {{- with $cv.email }}<span class="sep">·</span><a href="mailto:{{ . }}">{{ . }}</a>{{ end -}}
+      {{- range $cv.social_networks }}<span class="sep">·</span><a href="{{ partial "cv/social-url.html" . }}">{{ .network | lower }}/{{ .username }}</a>{{ end -}}
+      <span class="sep">·</span><a href="{{ "cv.pdf" | relURL }}">pdf</a>
+    </div>
+  </header>
+
+  {{ with .Content }}{{ . }}{{ end }}
+
+  {{- /* Render the sections named in cvSectionOrder first, then anything else. */ -}}
+  {{- $sections := $cv.sections -}}
+  {{- $ordered := slice -}}
+  {{- range site.Params.cvSectionOrder -}}
+    {{- if (index $sections .) }}{{ $ordered = $ordered | append . }}{{ end -}}
+  {{- end -}}
+  {{- range $k, $v := $sections -}}
+    {{- if not (in $ordered $k) }}{{ $ordered = $ordered | append $k }}{{ end -}}
+  {{- end -}}
+
+  {{- range $ordered }}
+    {{- $entries := index $sections . }}
+  <h2 class="section-title">{{ replace . "_" " " }}</h2>
+    {{- range $entries }}{{ partial "cv/entry.html" . }}{{ end }}
+  {{- end }}
+</article>
+{{ end }}
