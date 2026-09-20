@@ -1,13 +1,13 @@
 <footer class="footer">
   <div>
-    <a href="{{ "search/" | relURL }}">search</a><span class="sep">·</span>
-    <a href="{{ "index.xml" | relURL }}">rss</a><span class="sep">·</span>
-    <a href="https://github.com/{{ site.Params.github }}" rel="me">github</a><span class="sep">·</span>
-    <a href="mailto:{{ site.Params.email }}">email</a><span class="sep">·</span>
+    <a href="{{ "search/" | relURL }}">search</a><span class="sep"> · </span>
+    <a href="{{ "index.xml" | relURL }}">rss</a><span class="sep"> · </span>
+    <a href="https://github.com/{{ site.Params.github }}" rel="me">github</a><span class="sep"> · </span>
+    <a href="mailto:{{ site.Params.email }}">email</a><span class="sep"> · </span>
     <a href="{{ "colophon/" | relURL }}">colophon</a>
   </div>
   <div>
-    {{- with site.Params.garden }}<a href="{{ . }}">notes</a><span class="sep">·</span>{{ end -}}
+    {{- with site.Params.garden }}<a href="{{ . }}">notes</a><span class="sep"> · </span>{{ end -}}
     <span>cc by 4.0, {{ now.Format "2006" }}</span>
   </div>
 </footer>

@@ -4,7 +4,6 @@ date: 2026-09-20
 draft: false
 description: "Why this site has no theme, no webfonts and one YAML file that is the CV."
 tags: ["meta", "hugo"]
-math: true
 ---
 
 I have wanted a single place for the technical half of my life for a while: a CV
@@ -32,7 +31,7 @@ cv:
 ```
 
 [RenderCV](https://docs.rendercv.com) compiles that through Typst into
-[`/cv.pdf`](/cv.pdf). Hugo reads the *same file* through `site.Data.cv` and
+[`/cv.pdf`](/cv.pdf). Hugo reads the *same file* through `hugo.Data.cv` and
 renders [`/cv/`](/cv/) from it. The template does not know what a "section" is;
 it looks at which keys an entry has and picks a shape:
 

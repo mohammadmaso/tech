@@ -9,7 +9,8 @@
   --bg:      #fdfdfc;
   --fg:      #16130f;
   --muted:   #7a736b;   /* dates, meta, secondary text — AA against --bg */
-  --faint:   #e6e2dc;   /* rules and borders */
+  --faint:   #e6e2dc;   /* rules and borders — too low-contrast for text */
+  --sep:     #b9b2a8;   /* the · between nav and meta items */
   --accent:  #b04a12;   /* links, active nav, inline code */
   --code-bg: #f4f1ec;
 
@@ -24,6 +25,7 @@
     --fg:      #e8e6e3;
     --muted:   #918a81;
     --faint:   #2b2825;
+    --sep:     #5c554d;
     --accent:  #f0883e;
     --code-bg: #1c1a18;
   }
@@ -84,7 +86,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 }
 .masthead nav a:hover,
 .masthead nav a[aria-current="page"] { color: var(--accent); }
-.masthead nav .sep { color: var(--faint); padding: 0 0.15rem; }
+.masthead nav .sep { color: var(--sep); }
 
 .intro {
   margin: 1.5rem 0 2.5rem;
@@ -127,6 +129,9 @@ h3 { font-size: 1rem; color: var(--muted); }
   padding: 0.18rem 0;
 }
 
+/* Without this the anchor fills its grid cell and its underline reads as a rule. */
+.index li > a { justify-self: start; }
+
 .index time,
 .index .kind {
   color: var(--muted);
@@ -141,9 +146,9 @@ h3 { font-size: 1rem; color: var(--muted); }
 }
 
 /* Projects use the same grid, with an arrow instead of a date. */
-.index.arrows li { grid-template-columns: 16ch 1fr; }
+.index.arrows li { grid-template-columns: minmax(16ch, max-content) 1fr; }
 .index.arrows .desc { color: var(--muted); }
-.index.arrows .desc::before { content: "→ "; color: var(--faint); }
+.index.arrows .desc::before { content: "→ "; color: var(--sep); }
 
 @media (max-width: 34rem) {
   .index li { grid-template-columns: 1fr; gap: 0; }
@@ -158,7 +163,7 @@ h3 { font-size: 1rem; color: var(--muted); }
   font-size: 0.9rem;
   margin: -0.35rem 0 2rem;
 }
-.post-meta .sep { color: var(--faint); padding: 0 0.4rem; }
+.post-meta .sep { color: var(--sep); padding: 0 0.15rem; }
 
 article p, article ul, article ol, article blockquote, article table { margin: 1.1rem 0; }
 article ul, article ol { padding-left: 1.5rem; }
@@ -210,7 +215,9 @@ pre code { background: none; padding: 0; color: inherit; }
 .cv-header { margin-bottom: 2rem; }
 .cv-header .headline { color: var(--muted); }
 .cv-contact { color: var(--muted); font-size: 0.9rem; margin-top: 0.4rem; }
-.cv-contact .sep { color: var(--faint); padding: 0 0.35rem; }
+.cv-contact .sep { color: var(--sep); padding: 0 0.1rem; }
+.cv-contact .loc { white-space: nowrap; }
+.cv-contact a { overflow-wrap: anywhere; }
 
 .cv-entry { margin: 1.4rem 0; }
 
@@ -271,7 +278,7 @@ pre code { background: none; padding: 0; color: inherit; }
 }
 .footer a { color: var(--muted); border-bottom: 0; }
 .footer a:hover { color: var(--accent); }
-.footer .sep { color: var(--faint); padding: 0 0.35rem; }
+.footer .sep { color: var(--sep); padding: 0 0.1rem; }
 
 /* ---------- print: the web CV should print sanely too ------------------- */
 

@@ -3,7 +3,7 @@
   <nav aria-label="main">
     {{- $page := . -}}
     {{- range $i, $e := site.Menus.main -}}
-      {{- if $i }}<span class="sep">·</span>{{ end -}}
+      {{- if $i }}<span class="sep"> · </span>{{ end -}}
       {{- $active := or ($page.IsMenuCurrent "main" $e) ($page.HasMenuCurrent "main" $e) -}}
       <a href="{{ $e.URL | relURL }}"{{ if $active }} aria-current="page"{{ end }}>{{ $e.Name }}</a>
     {{- end -}}

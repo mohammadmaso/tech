@@ -1,5 +1,5 @@
 {{- /* JSON-LD built from data/cv.yaml so the CV is the only place facts live. */ -}}
-{{- $cv := site.Data.cv.cv -}}
+{{- $cv := hugo.Data.cv.cv -}}
 {{- if $cv -}}
 {{- $alumni := slice -}}
 {{- range (index $cv.sections "education") -}}

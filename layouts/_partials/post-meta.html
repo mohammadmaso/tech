@@ -1,8 +1,8 @@
 {{- with .Date }}<time datetime="{{ .Format "2006-01-02" }}">{{ .Format "2006-01-02" }}</time>{{ end -}}
-{{- if and .Date .ReadingTime }}<span class="sep">·</span>{{ end -}}
+{{- if and .Date .ReadingTime }}<span class="sep"> · </span>{{ end -}}
 {{- if gt .ReadingTime 0 }}{{ .ReadingTime }} min{{ end -}}
-{{- with .Params.tags }}<span class="sep">·</span>{{ delimit . ", " }}{{ end -}}
-{{- if .Draft }}<span class="sep">·</span>draft{{ end -}}
+{{- with .Params.tags }}<span class="sep"> · </span>{{ delimit . ", " }}{{ end -}}
+{{- if .Draft }}<span class="sep"> · </span>draft{{ end -}}
 {{- if and site.Params.github (not .Lastmod.IsZero) -}}
-  {{- with .GitInfo }}<span class="sep">·</span><a href="https://github.com/{{ site.Params.github }}/tech/commits/main/{{ $.File.Path }}">history</a>{{ end -}}
+  {{- with .GitInfo }}<span class="sep"> · </span><a href="https://github.com/{{ site.Params.github }}/tech/commits/main/{{ $.File.Path }}">history</a>{{ end -}}
 {{- end -}}

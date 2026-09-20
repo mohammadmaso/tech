@@ -1,14 +1,14 @@
 {{ define "main" }}
-{{- $cv := site.Data.cv.cv -}}
+{{- $cv := hugo.Data.cv.cv -}}
 <article>
   <header class="cv-header">
     <h1>{{ $cv.name }}</h1>
     {{- with $cv.headline }}<div class="headline">{{ . }}</div>{{ end }}
     <div class="cv-contact">
-      {{- with $cv.location }}{{ . }}{{ end -}}
-      {{- with $cv.email }}<span class="sep">·</span><a href="mailto:{{ . }}">{{ . }}</a>{{ end -}}
-      {{- range $cv.social_networks }}<span class="sep">·</span><a href="{{ partial "cv/social-url.html" . }}">{{ .network | lower }}/{{ .username }}</a>{{ end -}}
-      <span class="sep">·</span><a href="{{ "cv.pdf" | relURL }}">pdf</a>
+      {{- with $cv.location }}<span class="loc">{{ . }}</span>{{ end -}}
+      {{- with $cv.email }}<span class="sep"> · </span><a href="mailto:{{ . }}">{{ . }}</a>{{ end -}}
+      {{- range $cv.social_networks }}<span class="sep"> · </span><a href="{{ partial "cv/social-url.html" . }}">{{ .network | lower }}/{{ .username }}</a>{{ end -}}
+      <span class="sep"> · </span><a href="{{ "cv.pdf" | relURL }}">pdf</a>
     </div>
   </header>
 
