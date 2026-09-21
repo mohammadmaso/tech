@@ -14,5 +14,3 @@ Built and deployed by GitHub Actions on every push.
 [Source](https://github.com/mohammadmaso/tech) ·
 [how it is wired](/posts/hello-and-how-this-site-is-wired/)
 
-<!-- TODO: replace this file with your real projects, one per file.
-     `blurb` is what shows on the homepage index; keep it to a few words. -->

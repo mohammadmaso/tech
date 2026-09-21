@@ -1,12 +1,15 @@
 ---
 title: now
-date: 2026-09-20
+date: 2026-09-21
 description: What I am working on at the moment.
 ---
 
-<!-- A /now page (nownownow.com) is a changelog for a life: what has your
-     attention *this month*, not a biography. Rewrite it, do not append to it. -->
+**Work.** AI engineer at Mohaymen ICT Group. Most of my time goes into an
+execution engine, and into document AI (OCR and form detection) trained on
+synthetic data.
 
-**TODO — replace this section.** A few lines on what currently has your attention:
-the system you are building at work, the thing you are learning, the book you are
-in the middle of.
+**On the side.** [Kherad](/projects/kherad/), [EchoWiki](/projects/echowiki/) and
+[Docxtract](/projects/docxtract/), all built around LLMs writing the first draft
+of something a person then reviews.
+
+**Reading and digging.** StarRocks internals, mostly the C++ backend.

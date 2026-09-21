@@ -7,13 +7,10 @@
 #
 # Edit here and both outputs change. Nothing about the CV is duplicated anywhere else.
 #
-# Every `TODO` below is a real gap: the file this was seeded from was mostly RenderCV's
-# demo data (DeepMind, NVIDIA, Forbes 30u30, ...). Only the three entries kept below
-# could be verified. Delete the TODO comment once you have filled the entry in.
 
 cv:
   name: Mohammad Masoudi
-  headline: Data Engineer            # TODO: the one line you want a recruiter to read first
+  headline: Data Engineer & AI Engineer
   location: Tehran, Iran
   email: mohammadmasoudie@gmail.com
   phone: '+989202242821'
@@ -22,38 +19,44 @@ cv:
   social_networks:
     - network: GitHub
       username: mohammadmaso
-    # TODO: add LinkedIn / X / Mastodon if you want them on the PDF
-    # - network: LinkedIn
-    #   username: your-handle
 
   sections:
     summary:
-      # TODO: 2–3 sentences. What you build, what scale, what you want next.
-      - Data engineer working on batch and streaming pipelines, distributed systems
-        and the infrastructure that ML models actually run on.
+      - Data and AI engineer at Mohaymen ICT Group, building telecom-scale data
+        platforms (30B records/day for MCI), StarRocks internals and document-AI
+        systems. Patches StarRocks in both C++ and Java, and open-sources the
+        tools he builds.
 
     experience:
       - company: Mohaymen ICT Group
-        position: Data Engineer
-        start_date: 2023-06
+        position: AI Engineer
+        start_date: 2025-09
         end_date: present
         location: Tehran, Iran
         summary:
         highlights:
-          # TODO: replace with real, specific, measurable work. One line each.
-          # Good shape: "<verb> <thing> <that did what> <by how much>".
-          - TODO — what you built, the technology, and the number that proves it mattered
-          - TODO — a system you owned end to end
-          - TODO — something you improved, with a before/after figure
+          - Designed and built an execution engine for the group's AI workloads.
+          - Built OCR and automatic form detection for MCI's document management
+            system (DMS), trained entirely on fully synthetic data.
+          - Contributed Persian (fa-IR) localisation and RTL support to the
+            WeKnora RAG platform for Mohaymen's internal knowledge system.
 
-      # TODO: add earlier roles here (2018–2023 is currently a gap on the CV).
-      # - company:
-      #   position:
-      #   start_date: YYYY-MM
-      #   end_date: YYYY-MM
-      #   location:
-      #   highlights:
-      #     -
+      - company: Mohaymen ICT Group
+        position: Data Engineer
+        start_date: 2023-06
+        end_date: 2025-09
+        location: Tehran, Iran
+        summary:
+        highlights:
+          - Built fraud management and revenue assurance pipelines for MCI,
+            handling 30B records per day.
+          - Researched StarRocks in depth and patched bugs in both its C++
+            backend and Java frontend.
+          - Designed encryption at rest for all PII records in TPS, sized for
+            200B+ per second.
+          - Delivered data projects for MTN and FMRA.
+          - Created a training-journey framework to onboard new hires into the
+            data engineering team.
 
     education:
       - institution: Amirkabir University of Technology
@@ -64,7 +67,6 @@ cv:
         location: Tehran, Iran
         summary:
         highlights:
-          - 'TODO — thesis title, if you want it shown'
 
       - institution: K. N. Toosi University of Technology
         area: Computer Engineering
@@ -74,41 +76,66 @@ cv:
         location: Tehran, Iran
         summary:
         highlights:
-          - 'TODO — GPA, honours, or notable coursework (delete if not worth the line)'
 
     projects:
-      # TODO: real projects, ideally ones with a public repo.
-      # Each one here should also get a page in content/projects/.
-      - name: 'TODO — project name'
-        start_date:
-        end_date:
-        date:
-        summary: TODO — one line on what it does
+      - name: Kherad
+        date: 2026-07
+        summary: Git-backed, Notion-like wiki for non-technical teams, with
+          merge-request review and AI agents that write first drafts.
         highlights:
-          - TODO — the interesting technical decision
-          - 'TODO — link: https://github.com/mohammadmaso/...'
+          - TypeScript, Next.js, Fastify. Every save is a real commit.
+          - 'https://github.com/mohammadmaso/kherad'
+
+      - name: Docxtract
+        date: 2026-02
+        summary: Self-hosted LLM extraction of structured data from documents,
+          with a visual schema builder.
+        highlights:
+          - Django, React, Celery, Pydantic AI. OpenAI, Anthropic and Google models.
+          - 'https://github.com/mohammadmaso/Docxtract'
+
+      - name: EchoWiki
+        date: 2026-07
+        summary: Local-first Obsidian plugin that compiles notes and voice
+          recordings into an interlinked wiki.
+        highlights:
+          - TypeScript, Mastra agent.
+          - 'https://github.com/mohammadmaso/echowiki'
+
+      - name: Raheeto
+        summary: Free, non-profit Persian learning-roadmap site.
+        highlights:
+          - 'https://raheeto.ir'
+
+      - name: StarRocks patches
+        summary: Bug fixes to the StarRocks analytical database in both its
+          Java frontend and C++ backend.
+        highlights:
+          - Applied in production at Mohaymen after in-depth R&D on the engine.
+          - 'https://github.com/mohammadmaso/starrocks'
+
+      - name: WeKnora Persian support
+        date: 2026-09
+        summary: Persian (fa-IR) localisation and RTL layout for Tencent's
+          open-source WeKnora RAG platform.
+        highlights:
+          - 'https://github.com/mohammadmaso/WeKnora'
+
+      - name: Data Engineering Playbook
+        date: 2024-09
+        summary: Open-source roadmap for learning data engineering.
+        highlights:
+          - 'https://github.com/mohammadmaso/DataEngineeringPlaybook'
 
     skills:
-      # TODO: prune hard. Only what you would be happy to be interviewed on.
       - label: Languages
-        details: 'TODO — e.g. Python, SQL, Go'
+        details: Java, C++, Python, TypeScript, SQL
       - label: Data
-        details: 'TODO — e.g. Spark, Kafka, Airflow, dbt, ClickHouse'
-      - label: Infrastructure
-        details: 'TODO — e.g. Kubernetes, Docker, Terraform, Linux'
-      - label: Databases
-        details: 'TODO — e.g. PostgreSQL, Elasticsearch, Redis'
-
-    # Optional sections. Delete any you will not fill.
-    #
-    # publications:
-    #   - title:
-    #     authors: []
-    #     doi:
-    #     date:
-    #
-    # certifications:
-    #   - bullet:
+        details: StarRocks (internals and patching)
+      - label: AI
+        details: OCR, synthetic data generation, LLM extraction, RAG
+      - label: Web
+        details: Django, Celery, Next.js, Fastify, Docker
 
 design:
   theme: engineeringclassic
