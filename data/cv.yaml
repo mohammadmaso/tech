@@ -19,6 +19,8 @@ cv:
   social_networks:
     - network: GitHub
       username: mohammadmaso
+    - network: LinkedIn
+      username: mohammadmaso
 
   sections:
     summary:
@@ -35,7 +37,9 @@ cv:
         location: Tehran, Iran
         summary:
         highlights:
-          - Designed and built an execution engine for the group's AI workloads.
+          - Designed and built an asynchronous, microservice-based execution engine that
+            loads files with deduplication and completeness checks, schedules
+            analytical batch processes, and runs queries in dependency order.
           - Built OCR and automatic form detection for MCI's document management
             system (DMS), trained entirely on fully synthetic data.
           - Contributed Persian (fa-IR) localisation and RTL support to the
@@ -43,7 +47,7 @@ cv:
 
       - company: Mohaymen ICT Group
         position: Data Engineer
-        start_date: 2023-06
+        start_date: 2024-03
         end_date: 2025-09
         location: Tehran, Iran
         summary:
@@ -52,30 +56,57 @@ cv:
             handling 30B records per day.
           - Researched StarRocks in depth and patched bugs in both its C++
             backend and Java frontend.
-          - Designed encryption at rest for all PII records in TPS, sized for
-            200B+ per second.
+          - Designed encryption at rest for all PII records in TPS, covering
+            200B+ records per day.
           - Delivered data projects for MTN and FMRA.
           - Created a training-journey framework to onboard new hires into the
             data engineering team.
 
-    education:
-      - institution: Amirkabir University of Technology
-        area: Business Administration
-        degree: M.Sc
-        start_date: 2022-09
-        end_date: 2024-09
+      - company: Amirkabir University of Technology
+        position: Course Instructor
+        start_date: 2023-08
+        end_date: present
+        location: Tehran, Iran
+        summary: Teaches data science concepts in management.
+        highlights:
+
+      - company: Aban Pooyesh Maham
+        position: Software Engineer
+        start_date: 2020-04
+        end_date: 2022-09
         location: Tehran, Iran
         summary:
         highlights:
 
-      - institution: K. N. Toosi University of Technology
-        area: Computer Engineering
-        degree: B.Sc
-        start_date: 2014-09
-        end_date: 2018-06
+      - company: Tripper
+        position: Co-Founder
+        start_date: 2019-01
+        end_date: 2022-10
+        location: Tehran, Iran
+        summary: Tourism start-up (closed in 2022), a comprehensive tourism
+          solution including a social network where travellers share their trips and follow each other.
+        highlights:
+
+    education:
+      - institution: Amirkabir University of Technology
+        area: Business Administration (Innovation Management)
+        degree: M.Sc
+        start_date: 2022-09
+        end_date: present
         location: Tehran, Iran
         summary:
         highlights:
+          - 'CGPA: 4'
+
+      - institution: K. N. Toosi University of Technology
+        area: Computer Engineering
+        degree: B.Sc
+        start_date: 2017-09
+        end_date: 2021-06
+        location: Tehran, Iran
+        summary:
+        highlights:
+          - 'CGPA: 3.1'
 
     projects:
       - name: Kherad
