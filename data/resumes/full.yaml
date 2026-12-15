@@ -1,0 +1,144 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/rendercv/rendercv/refs/tags/v2.6/schema.json
+cv:
+  name: Mohammad Masoudi
+  headline: Applied AI Engineer · Data Engineer
+  website: https://tech.mohammadmaso.ir/
+  phone: +98 920 224 2821
+  social_networks:
+  - network: LinkedIn
+    username: mohammadmasoudie
+  - network: GitHub
+    username: mohammadmaso
+  sections:
+    Profile:
+    - Applied AI and data engineer with six years of software engineering experience. At Mohaymen
+      ICT, leads technical development on selected enterprise AI projects and builds telecom ingestion
+      systems. Work spans retrieval evaluation, reliable data loading and production debugging across
+      database and operating-system layers.
+    Experience:
+    - company: Mohaymen ICT
+      position: Data Engineer, AI Software Engineer and Backend Engineer
+      date: April 2024 – Present
+      highlights:
+      - Coordinated technical decisions and delivery on enterprise AI and Irancell projects while
+        continuing hands-on development and R&D.
+      - Evaluated engineering candidates and developed staged learning paths, exercises and mini-projects
+        used to onboard more than 20 engineers.
+    Applied AI engineering:
+    - name: Enterprise agents and document question answering
+      highlights:
+      - Led technical development of an on-premises platform where teams could configure agents, choose
+        document collections and connect internal tools through MCP. Integrated Keycloak for identity
+        and OAuth 2.0 for supported connectors.
+      - Combined keyword and vector search in PostgreSQL and pgvector, then reranked passages before
+        passing them to an open-weight language model. Evaluated OCR approaches for bringing PDF documents
+        into the same collections.
+      - Iterated on retrieval using internal banking and taxation question sets. Answer correctness
+        reached approximately 98% on the internal evaluation datasets.
+    - name: Hierarchical knowledge retrieval
+      highlights:
+      - Built an experimental retrieval system that decomposed documents into topics, subtopics and
+        evidence nodes. Generated summaries from the leaves upward and embedded both the detailed
+        nodes and their summaries.
+      - Linked related nodes across branches and selected paths through the graph to assemble context
+        for a language model.
+    - name: Incident investigation for Spark and Hadoop
+      highlights:
+      - Separated runtime parameters from approximately 200 log patterns and stored structured events
+        in ClickHouse. Agents selected templates and queried events by component, incident and time
+        window.
+      - Combined the resulting logs with technical documentation and current GitOps configuration
+        to investigate distributed processing incidents.
+    - name: Natural-language business intelligence
+      highlights:
+      - Developed an agent workflow that inspected database schemas, translated questions into SQL
+        and executed analytical queries. Used the results to select a visualization and generate the
+        corresponding interface.
+    - name: Identity document processing at MCI
+      highlights:
+      - Built CPU-based OCR and form-validation pipelines for customer registration and SIM replacement.
+        Generated synthetic training documents and augmented them to train models without real national
+        ID cards.
+      - Used ResNet and PatchCore for document analysis. Connected Python processing to Spring Boot
+        services through RabbitMQ and deployed components on OpenShift.
+      - The platform supported approximately 50,000 service-center transactions per day. AI processing
+        took approximately ten seconds or less per request.
+    Data platforms and systems:
+    - name: Telecom ingestion for fraud management and revenue assurance
+      highlights:
+      - Built Java services that discovered files on mediation FTP servers and published events to
+        Kafka. Batched the files for Spark processing, decoded ASN.1 records using configurable schemas
+        and loaded the results into StarRocks.
+      - Contributed to a platform handling approximately 25 billion records from 5 million source
+        files daily. Reported peak throughput was 1–2 million records per second.
+    - name: Exactly-once file ingestion
+      highlights:
+      - Derived deterministic identifiers from source-file checksums and associated them with StarRocks
+        load labels. Idempotent services could replay an ingestion batch while avoiding a second load
+        of the same file.
+    - name: Database integrity and Linux memory management
+      highlights:
+      - Investigated bad pages and unhealthy StarRocks tablets under sustained ingestion. Contributed
+        source changes for early detection and repair, and discussed the storage behavior with upstream
+        contributors.
+      - Analyzed memory dumps and upstream kernel fixes with the team. After a kernel build disabled
+        a suspected deferred page-clearing behavior, the recurring corruption stopped in the affected
+        deployment.
+    - name: Protected identifier lookup for MCI service quality management
+      highlights:
+      - Combined encrypted identifiers with derived lookup values so authorized analysts could search
+        historical signaling records across daily key rotations. Integrated HashiCorp Vault and distributed
+        requests through HAProxy.
+      - The target environment handled more than 20 billion signaling records per day. Reported peak
+        cryptographic throughput was approximately 2 million records per second.
+    Entrepreneurship:
+    - name: Tripper | Founder and full-stack developer
+      highlights:
+      - Founded a travel social network and built its application across the stack during a two-year
+        venture before joining Mohaymen ICT.
+    - name: Conversational mental wellness product | Founder and AI developer
+      highlights:
+      - Built PydanticAI agents with Graphiti memory to retrieve relevant relationships and context
+        from earlier conversations. Participated in early customer acquisition.
+    Education:
+    - label: MBA, Amirkabir University of Technology
+      details: Master of Business Administration, completed. Enrolled in 2022.
+    - label: Computer Engineering, K. N. Toosi University of Technology
+      details: Enrolled in 2016.
+    Graduate research:
+    - name: Embedding-based multi-criteria decision making
+      highlights:
+      - Developed an MBA research framework for comparing expert opinions with predefined decision
+        criteria. Used semantic embeddings to measure alignment and score qualitative assessments.
+    Technical skills:
+    - label: Retrieval and agents
+      details: PydanticAI, MCP, pgvector, Graphiti, hybrid search, reranking, retrieval evaluation
+    - label: Data platforms
+      details: Java, SQL, Kafka, Spark, StarRocks, ClickHouse, PostgreSQL, ASN.1 decoding
+    - label: Backend and infrastructure
+      details: Python, Spring Boot, RabbitMQ, Kubernetes, OpenShift, Linux, GitOps
+    - label: Vision and data protection
+      details: OCR, ResNet, PatchCore, synthetic data, HashiCorp Vault, Keycloak, OAuth 2.0
+    Languages:
+    - Persian (native), English.
+design:
+  theme: engineeringclassic
+  page:
+    size: a4
+    show_top_note: false
+  colors:
+    name: '#12584C'
+    section_titles: '#12584C'
+  typography:
+    font_size:
+      body: 11.5pt
+    alignment: left
+  entries:
+    allow_page_break: false
+settings:
+  render_command:
+    pdf_path: ../../static/cv-full.pdf
+    typst_path: ../../rendercv_output/full.typ
+    dont_generate_markdown: true
+    dont_generate_html: true
+    dont_generate_png: true

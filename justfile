@@ -2,7 +2,9 @@ default:
     @just --list
 
 cv:
-    python3 scripts/render_cv.py
+    rendercv render data/resumes/one.yaml
+    rendercv render data/resumes/two.yaml
+    rendercv render data/resumes/full.yaml
 
 build:
     hugo build --minify --panicOnWarning

@@ -1,5 +1,13 @@
 # Mohammad Masoudi’s technical portfolio
 
-The Hugo site and both CV editions use `data/profile.json`, edited from the master résumé. The one-page edition selects three engineering projects. The two-page edition expands project coverage and includes management experience.
+Edit the CVs as native RenderCV YAML in `data/resumes/`. The full edition feeds both the online CV and its PDF. The shorter editions have their own editorial selection, so update shared facts in all applicable editions. Homepage project summaries live in `data/profile.json`.
 
-Run `just cv` with RenderCV 2.6 installed after editing the profile. Commit both generated PDFs in `static/`. Run `just build` with Hugo 0.166.0 to build the site or `just serve` to preview it. GitHub Pages deploys pushes to main.
+| Edition | Editable source | Published PDF |
+| --- | --- | --- |
+| Full technical CV | [full.yaml](data/resumes/full.yaml) | [cv-full.pdf](static/cv-full.pdf) |
+| Two-page CV | [two.yaml](data/resumes/two.yaml) | [cv-two-page.pdf](static/cv-two-page.pdf) |
+| One-page CV | [one.yaml](data/resumes/one.yaml) | [cv.pdf](static/cv.pdf) |
+
+Install the pinned renderer with `uv tool install 'rendercv[full]==2.6.0'`. Run `just cv` for all editions, or `rendercv render data/resumes/full.yaml` for the full edition. Commit the regenerated PDFs alongside their YAML.
+
+Use Hugo 0.166.0 with `just build` or `just serve`. GitHub Pages deploys pushes to main.

@@ -1,0 +1,74 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/rendercv/rendercv/refs/tags/v2.6/schema.json
+cv:
+  name: Mohammad Masoudi
+  headline: Applied AI Engineer · Data Engineer
+  website: https://tech.mohammadmaso.ir/
+  phone: +98 920 224 2821
+  social_networks:
+  - network: LinkedIn
+    username: mohammadmasoudie
+  - network: GitHub
+    username: mohammadmaso
+  sections:
+    Profile:
+    - Applied AI and data engineer with six years of software engineering experience. At Mohaymen
+      ICT, leads technical development on selected enterprise AI projects and builds telecom ingestion
+      systems. Work spans retrieval evaluation, reliable data loading and production debugging across
+      database and operating-system layers.
+    Experience:
+    - company: Mohaymen ICT
+      position: Data Engineer, AI Software Engineer and Backend Engineer
+      date: April 2024 – Present
+      highlights:
+      - Led development of an on-premises agent platform. Hybrid retrieval and reranking achieved
+        approximately 98% answer correctness on internal document QA evaluations.
+      - Built ingestion components for a telecom platform processing approximately 25 billion records
+        from 5 million files daily. Used checksums and StarRocks load labels for file-level deduplication.
+      - Developed CPU-based document analysis for a platform supporting approximately 50,000 daily
+        service-center transactions. Trained on synthetic identity documents and connected inference
+        to Spring Boot through RabbitMQ.
+      - Evaluated engineering candidates and developed staged learning paths, exercises and mini-projects
+        used to onboard more than 20 engineers.
+    Ventures:
+    - label: Tripper
+      details: Founded and built a travel social network during a two-year venture before joining
+        Mohaymen ICT.
+    - label: Conversational mental wellness
+      details: Founded an AI product using PydanticAI and Graphiti to recall relevant context across
+        conversations.
+    Education:
+    - label: MBA, Amirkabir University of Technology
+      details: Completed. Researched how embeddings can measure agreement between expert opinions
+        and decision criteria.
+    - label: Computer Engineering, K. N. Toosi University of Technology
+      details: Enrolled in 2016.
+    Technical skills:
+    - label: Retrieval and agents
+      details: PydanticAI, MCP, pgvector, Graphiti, hybrid search, reranking, retrieval evaluation
+    - label: Data platforms
+      details: Java, SQL, Kafka, Spark, StarRocks, ClickHouse, PostgreSQL, ASN.1 decoding
+    - label: Backend and infrastructure
+      details: Python, Spring Boot, RabbitMQ, Kubernetes, OpenShift, Linux, GitOps
+    - label: Vision and data protection
+      details: OCR, ResNet, PatchCore, synthetic data, HashiCorp Vault, Keycloak, OAuth 2.0
+design:
+  theme: engineeringclassic
+  page:
+    size: a4
+    show_top_note: false
+  colors:
+    name: '#12584C'
+    section_titles: '#12584C'
+  typography:
+    font_size:
+      body: 10.5pt
+    alignment: left
+  entries:
+    allow_page_break: false
+settings:
+  render_command:
+    pdf_path: ../../static/cv.pdf
+    typst_path: ../../rendercv_output/one.typ
+    dont_generate_markdown: true
+    dont_generate_html: true
+    dont_generate_png: true

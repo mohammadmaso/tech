@@ -1,6 +1,33 @@
-{{ define "main" }}{{ $p := hugo.Data.profile }}
-<section class="cvhead"><p class="label">Curriculum vitae</p><h1>{{ $p.name }}</h1><p class="intro">{{ $p.headline }}</p><p>{{ $p.summary }}</p>
-<div class="actions"><a class="button" href="/cv.pdf">One-page CV (PDF)</a><a class="button secondary" href="/cv-two-page.pdf">Two-page CV (PDF)</a></div><a href="tel:{{ replace $p.phone " " "" }}">{{ $p.phone }}</a></section>
-<section><h2>Professional experience</h2><h3>{{ $p.company }}</h3><p class="meta">{{ $p.position }} · {{ $p.tenure }}</p><p>{{ $p.leadership }}</p>{{ range $p.projects }}<div class="row"><h3>{{ .name }}</h3><p>{{ .summary }}</p></div>{{ end }}</section>
-{{ range slice "ventures" "education" "skills" }}<section><h2>{{ . | title }}</h2>{{ range index $p . }}<div class="row"><h3>{{ .label }}</h3><p>{{ .details }}</p></div>{{ end }}</section>{{ end }}
+{{ define "main" }}
+{{ $cv := hugo.Data.resumes.full.cv }}
+<section class="cvhead">
+  <p class="label">Curriculum vitae</p>
+  <h1>{{ $cv.name }}</h1>
+  <p class="intro">{{ $cv.headline }}</p>
+  {{ range $cv.sections.Profile }}<p>{{ . }}</p>{{ end }}
+  <div class="actions">
+    <a class="button" href="/cv-full.pdf">Full CV (PDF)</a>
+    <a class="button secondary" href="/cv-two-page.pdf">Two-page CV (PDF)</a>
+    <a class="button secondary" href="/cv.pdf">One-page CV (PDF)</a>
+  </div>
+  <a href="tel:{{ replace $cv.phone " " "" }}">{{ $cv.phone }}</a>
+</section>
+{{ range slice "Experience" "Applied AI engineering" "Data platforms and systems" "Entrepreneurship" "Education" "Graduate research" "Technical skills" "Languages" }}
+<section>
+  <h2>{{ . }}</h2>
+  {{ range index $cv.sections . }}
+    {{ if reflect.IsMap . }}
+    <div class="row">
+      <h3>{{ or .company .name .label }}</h3>
+      <div>
+        {{ with .position }}<p>{{ . }}</p>{{ end }}
+        {{ with .date }}<p class="meta">{{ . }}</p>{{ end }}
+        {{ with .details }}<p>{{ . }}</p>{{ end }}
+        {{ with .highlights }}<ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+      </div>
+    </div>
+    {{ else }}<p>{{ . }}</p>{{ end }}
+  {{ end }}
+</section>
+{{ end }}
 {{ end }}
