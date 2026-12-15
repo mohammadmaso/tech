@@ -1,8 +1,0 @@
-{{- $u := .username -}}
-{{- if eq .network "GitHub" }}https://github.com/{{ $u }}
-{{- else if eq .network "LinkedIn" }}https://www.linkedin.com/in/{{ $u }}
-{{- else if eq .network "X" }}https://x.com/{{ $u }}
-{{- else if eq .network "Mastodon" }}https://{{ strings.TrimPrefix "@" $u }}
-{{- else if eq .network "ORCID" }}https://orcid.org/{{ $u }}
-{{- else if eq .network "Google Scholar" }}https://scholar.google.com/citations?user={{ $u }}
-{{- else }}#{{ end -}}

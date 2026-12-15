@@ -1,0 +1,33 @@
+{
+  "name": "Mohammad Masoudi",
+  "headline": "Applied AI Engineer · Data Engineer",
+  "phone": "+98 920 224 2821",
+  "website": "https://tech.mohammadmaso.ir/",
+  "social_networks": [{"network":"LinkedIn","username":"mohammadmasoudie"},{"network":"GitHub","username":"mohammadmaso"}],
+  "summary": "Software engineer with six years of experience across applied AI, distributed data systems and backend development. Combines hands-on engineering with technical management and research into how systems behave under production workloads.",
+  "company": "Mohaymen ICT",
+  "position": "Data Engineer, AI Software Engineer and Backend Engineer",
+  "tenure": "April 2024 – Present",
+  "projects": [
+    {"name":"Enterprise knowledge retrieval","summary":"Managed technical development of an on-premises agent platform for querying organizational documents. Combined vector and keyword search with reranking. The system achieved approximately 98% answer correctness on internal document QA datasets.","tools":"PydanticAI · PostgreSQL · pgvector · MCP"},
+    {"name":"Telecommunications data ingestion","summary":"Contributed to a platform processing approximately 25 billion records from 5 million source files daily, with reported peaks of 1–2 million records per second. Used file checksums and StarRocks load labels to make ingestion safe to retry.","tools":"Java · Kafka · Spark · StarRocks · Kubernetes"},
+    {"name":"Document processing on CPUs","summary":"Built OCR and form-analysis pipelines using synthetic identity documents and augmented training data. The platform supported approximately 50,000 customer-service transactions daily, with AI processing taking about ten seconds or less per request.","tools":"ResNet · PatchCore · Spring Boot · RabbitMQ · OpenShift"},
+    {"name":"Distributed database integrity","summary":"Investigated recurring StarRocks storage corruption across database and kernel layers. Contributed to tablet recovery changes and a kernel configuration that stopped the observed corruption in the affected deployment.","tools":"StarRocks · Linux · Memory dump analysis"},
+    {"name":"Searchable protected identifiers","summary":"Built workflows for authorized lookup of encrypted identifiers with daily key rotation. The target telecom environment handled more than 20 billion signaling records per day.","tools":"HashiCorp Vault · HAProxy · Key management"},
+    {"name":"Graph-based retrieval","summary":"Developed an experimental retrieval architecture that summarizes documents from detail to topic level, links related nodes across topics and assembles relevant paths as context for a language model.","tools":"Embeddings · Recursive summarization · Knowledge graphs"},
+    {"name":"AI-assisted incident investigation","summary":"Combined about 200 operational log patterns with GitOps configuration and technical documentation. Agents queried ClickHouse for logs relevant to a component, time window and incident.","tools":"ClickHouse · Git · Spark · Hadoop"}
+  ],
+  "ventures": [
+    {"label":"Tripper","details":"Founded and built a travel social network during a two-year venture before joining Mohaymen ICT."},
+    {"label":"Conversational mental wellness","details":"Founded an AI product using PydanticAI and Graphiti to recall relevant context across conversations."}
+  ],
+  "education": [
+    {"label":"MBA, Amirkabir University of Technology","details":"Completed. Researched how embeddings can measure agreement between expert opinions and decision criteria."},
+    {"label":"Computer Engineering, K. N. Toosi University of Technology","details":"Enrolled in 2016."}
+  ],
+  "skills": [
+    {"label":"Applied AI","details":"Python, PydanticAI, retrieval evaluation, pgvector, graph memory, OCR"},
+    {"label":"Data and systems","details":"Java, SQL, Kafka, Spark, StarRocks, ClickHouse, Kubernetes, Linux"}
+  ],
+  "leadership":"Developed learning paths, exercises and practical assessments used to onboard more than 20 engineers. Held technical management responsibilities on selected enterprise AI and Irancell projects."
+}

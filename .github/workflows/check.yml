@@ -1,7 +1,5 @@
 name: check
 
-# Same build as deploy, minus the deploy — so a broken cv.yaml or template is
-# caught on the pull request instead of on the live site.
 on:
   pull_request:
   workflow_dispatch:
@@ -11,7 +9,6 @@ permissions:
 
 env:
   HUGO_VERSION: 0.166.0
-  RENDERCV_VERSION: 2.6.0
 
 jobs:
   build:
@@ -29,14 +26,11 @@ jobs:
           tar -C "${HOME}/.local/hugo" -xf "${RUNNER_TEMP}/hugo_extended_${HUGO_VERSION}_linux-amd64.tar.gz"
           echo "${HOME}/.local/hugo" >> "${GITHUB_PATH}"
 
-      - uses: astral-sh/setup-uv@v5
-        with:
-          enable-cache: true
-
-      - name: Render the CV
+      - name: Verify published CV page counts
         run: |
-          uvx --from "rendercv[full]==${RENDERCV_VERSION}" rendercv render data/cv.yaml
-          test -s static/cv.pdf
+          sudo apt-get update -qq && sudo apt-get install -y poppler-utils
+          test "$(pdfinfo static/cv.pdf | awk '/^Pages:/ {print $2}')" = 1
+          test "$(pdfinfo static/cv-two-page.pdf | awk '/^Pages:/ {print $2}')" = 2
 
       - name: Build (warnings are errors, and every ref must resolve)
         run: |
@@ -44,11 +38,3 @@ jobs:
             --baseURL "https://tech.mohammadmaso.ir/" \
             --panicOnWarning \
             --printPathWarnings
-
-      - name: Check for unfilled TODOs in the CV
-        # Informational only: the scaffold ships with TODOs on purpose.
-        continue-on-error: true
-        run: |
-          if grep -n 'TODO' data/cv.yaml; then
-            echo "::warning file=data/cv.yaml::the CV still has unfilled TODOs"
-          fi

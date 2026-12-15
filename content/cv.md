@@ -1,5 +1,4 @@
 ---
-title: CV
+title: Curriculum vitae
 layout: cv
-description: Curriculum vitae of Mohammad Masoudi — data engineer, Tehran.
 ---

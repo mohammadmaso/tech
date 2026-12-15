@@ -1,6 +1,0 @@
-{{- /* RenderCV allows Markdown in every text field, so everything goes through
-       markdownify. Unfilled TODOs are made visually loud so they cannot ship
-       unnoticed. */ -}}
-{{- $s := string (. | markdownify) -}}
-{{- $s = replaceRE `TODO` `<span class="todo">TODO</span>` $s -}}
-{{- $s | safeHTML -}}

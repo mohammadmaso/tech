@@ -1,33 +1,6 @@
-{{ define "main" }}
-{{- $cv := hugo.Data.cv.cv -}}
-<article>
-  <header class="cv-header">
-    <h1>{{ $cv.name }}</h1>
-    {{- with $cv.headline }}<div class="headline">{{ . }}</div>{{ end }}
-    <div class="cv-contact">
-      {{- with $cv.location }}<span class="loc">{{ . }}</span>{{ end -}}
-      {{- with $cv.email }}<span class="sep"> · </span><a href="mailto:{{ . }}">{{ . }}</a>{{ end -}}
-      {{- range $cv.social_networks }}<span class="sep"> · </span><a href="{{ partial "cv/social-url.html" . }}">{{ .network | lower }}/{{ .username }}</a>{{ end -}}
-      <span class="sep"> · </span><a href="{{ "cv.pdf" | relURL }}">pdf</a>
-    </div>
-  </header>
-
-  {{ with .Content }}{{ . }}{{ end }}
-
-  {{- /* Render the sections named in cvSectionOrder first, then anything else. */ -}}
-  {{- $sections := $cv.sections -}}
-  {{- $ordered := slice -}}
-  {{- range site.Params.cvSectionOrder -}}
-    {{- if (index $sections .) }}{{ $ordered = $ordered | append . }}{{ end -}}
-  {{- end -}}
-  {{- range $k, $v := $sections -}}
-    {{- if not (in $ordered $k) }}{{ $ordered = $ordered | append $k }}{{ end -}}
-  {{- end -}}
-
-  {{- range $ordered }}
-    {{- $entries := index $sections . }}
-  <h2 class="section-title">{{ replace . "_" " " }}</h2>
-    {{- range $entries }}{{ partial "cv/entry.html" . }}{{ end }}
-  {{- end }}
-</article>
+{{ define "main" }}{{ $p := hugo.Data.profile }}
+<section class="cvhead"><p class="label">Curriculum vitae</p><h1>{{ $p.name }}</h1><p class="intro">{{ $p.headline }}</p><p>{{ $p.summary }}</p>
+<div class="actions"><a class="button" href="/cv.pdf">One-page CV (PDF)</a><a class="button secondary" href="/cv-two-page.pdf">Two-page CV (PDF)</a></div><a href="tel:{{ replace $p.phone " " "" }}">{{ $p.phone }}</a></section>
+<section><h2>Professional experience</h2><h3>{{ $p.company }}</h3><p class="meta">{{ $p.position }} · {{ $p.tenure }}</p><p>{{ $p.leadership }}</p>{{ range $p.projects }}<div class="row"><h3>{{ .name }}</h3><p>{{ .summary }}</p></div>{{ end }}</section>
+{{ range slice "ventures" "education" "skills" }}<section><h2>{{ . | title }}</h2>{{ range index $p . }}<div class="row"><h3>{{ .label }}</h3><p>{{ .details }}</p></div>{{ end }}</section>{{ end }}
 {{ end }}

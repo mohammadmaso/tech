@@ -1,13 +1,11 @@
 <!doctype html>
-<html lang="{{ site.Language.Locale | default "en" }}">
-{{ partial "head.html" . }}
-<body>
-  <a class="skip-link" href="#main">skip to content</a>
-  {{ partial "masthead.html" . }}
-  <main id="main">
-    {{ block "main" . }}{{ end }}
-  </main>
-  {{ partial "footer.html" . }}
-  {{ partial "analytics.html" . }}
-</body>
-</html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ if not .IsHome }}{{ .Title }} | {{ end }}{{ site.Title }}</title>
+<meta name="description" content="{{ hugo.Data.profile.summary }}">
+<link rel="canonical" href="{{ .Permalink }}"><link rel="stylesheet" href="/site.css">
+</head><body><a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Main"><a class="brand" href="/">Mohammad Masoudi</a><div><a href="/#work">Engineering work</a><a href="/cv/">CV</a></div></nav></header>
+<main id="main">{{ block "main" . }}{{ end }}</main>
+<footer><span>{{ site.Title }}</span><div>{{ range hugo.Data.profile.social_networks }}<a href="{{ if eq .network "GitHub" }}https://github.com/{{ else }}https://www.linkedin.com/in/{{ end }}{{ .username }}/">{{ .network }}</a>{{ end }}</div></footer>
+</body></html>

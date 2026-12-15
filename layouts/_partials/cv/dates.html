@@ -1,9 +1,0 @@
-{{- /* RenderCV gives either `date`, or `start_date`/`end_date` (where end_date
-       may be the literal `present`). Emits nothing when there is no date. */ -}}
-{{- with .date -}}
-  {{- printf "%v" . -}}
-{{- else -}}
-  {{- $s := .start_date }}{{ $e := .end_date -}}
-  {{- if $s }}{{ printf "%v" $s }}{{ if $e }} – {{ printf "%v" $e }}{{ end }}
-  {{- else if $e }}{{ printf "%v" $e }}{{ end -}}
-{{- end -}}

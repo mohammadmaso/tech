@@ -21,7 +21,6 @@ defaults:
 
 env:
   HUGO_VERSION: 0.166.0
-  RENDERCV_VERSION: 2.6.0
   TZ: Asia/Tehran
 
 jobs:
@@ -31,7 +30,6 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          # enableGitInfo needs real history to date each page.
           fetch-depth: 0
 
       - name: Setup Pages
@@ -46,18 +44,11 @@ jobs:
           tar -C "${HOME}/.local/hugo" -xf "${RUNNER_TEMP}/hugo_extended_${HUGO_VERSION}_linux-amd64.tar.gz"
           echo "${HOME}/.local/hugo" >> "${GITHUB_PATH}"
 
-      - name: Install RenderCV
-        uses: astral-sh/setup-uv@v5
-        with:
-          enable-cache: true
-
-      - name: Render the CV to static/cv.pdf
+      - name: Verify published CV page counts
         run: |
-          uvx --from "rendercv[full]==${RENDERCV_VERSION}" rendercv render data/cv.yaml
-          test -s static/cv.pdf   # fail loudly rather than deploying a site with no CV
-
-      - name: Log tool versions
-        run: hugo version && uv --version
+          sudo apt-get update -qq && sudo apt-get install -y poppler-utils
+          test "$(pdfinfo static/cv.pdf | awk '/^Pages:/ {print $2}')" = 1
+          test "$(pdfinfo static/cv-two-page.pdf | awk '/^Pages:/ {print $2}')" = 2
 
       - name: Cache restore
         id: cache-restore

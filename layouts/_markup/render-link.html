@@ -1,8 +1,0 @@
-{{- /* External links get rel=noopener and open in place; internal .md links are
-       resolved so Obsidian-style relative links keep working after a build. */ -}}
-{{- $u := urls.Parse .Destination -}}
-{{- $dest := .Destination -}}
-{{- if and (not $u.IsAbs) (strings.HasSuffix $u.Path ".md") -}}
-  {{- with .Page.GetPage $u.Path }}{{ $dest = .RelPermalink }}{{ else }}{{ warnf "broken link %q in %s" $dest $.Page.File.Path }}{{ end -}}
-{{- end -}}
-<a href="{{ $dest | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $u.IsAbs }} rel="noopener"{{ end }}>{{ .Text | safeHTML }}</a>
