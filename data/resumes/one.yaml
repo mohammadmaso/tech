@@ -52,9 +52,18 @@ cv:
     - label: Vision and data protection
       details: OCR, ResNet, PatchCore, synthetic data, HashiCorp Vault, Keycloak, OAuth 2.0
 design:
-  theme: engineeringclassic
+  theme: twocolumn
+  header:
+    connections:
+      phone_number_format: international
+  column_starts:
+    - Ventures
   page:
     size: a4
+    left_margin: 14mm
+    right_margin: 14mm
+    top_margin: 14mm
+    bottom_margin: 15mm
     show_top_note: false
   colors:
     name: '#12584C'
@@ -63,6 +72,7 @@ design:
     font_size:
       body: 10.5pt
     alignment: left
+    line_spacing: 0.45em
   entries:
     allow_page_break: false
 settings:

@@ -2,3 +2,8 @@ baseURL = 'https://tech.mohammadmaso.ir/'
 locale = 'en-us'
 title = 'Mohammad Masoudi'
 disableKinds = ['taxonomy', 'term', 'section', 'rss']
+
+[[module.mounts]]
+source = 'data'
+target = 'data'
+files = ['**.json', '**.yaml']
